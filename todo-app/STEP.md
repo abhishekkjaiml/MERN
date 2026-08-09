@@ -118,6 +118,55 @@ todo-app/
 
 The **client** handles the React-based user interface, while the **server** manages the Express API, MongoDB database operations, and JWT authentication.
 
+# ⚙️ Frontend Routing Setup
+
+## 1. Configure App Routes
+
+Open `App.jsx` and configure the application routes along with the Sidebar.
+
+### `App.jsx`
+
+```jsx
+import HomePage from "./Pages/HomePage";
+import Sidebar from "./Components/Sidebar";
+import { Route, Routes } from "react-router-dom";
+import MyTask from "./Pages/MyTask";
+import AddTask from "./Pages/AddTask";
+import Today from "./Pages/Today";
+import Important from "./Pages/Important";
+import Completed from "./Pages/Completed";
+import AllTasks from "./Pages/AllTasks";
+
+const App = () => {
+  return (
+    <div className="flex min-h-screen">
+
+      {/* Sidebar */}
+      <aside className="shrink-0">
+        <Sidebar />
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 min-w-0">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/my_task" element={<MyTask />} />
+          <Route path="/add_task" element={<AddTask />} />
+          <Route path="/today_task" element={<Today />} />
+          <Route path="/important_task" element={<Important />} />
+          <Route path="/completed_task" element={<Completed />} />
+          <Route path="/all_tasks" element={<AllTasks />} />
+        </Routes>
+      </main>
+
+    </div>
+  );
+};
+
+export default App;
+
+```
+
 ## 1. Create A Sidebar Component
 
 Create `Sidebar.jsx` inside the `Components` folder.
@@ -269,7 +318,31 @@ const Sidebar = () => {
 export default Sidebar;
 ```
 
-## 2. Add Sidebar Styling
+
+## 2. Configure React Entry Point
+
+Open `main.jsx` and wrap the application with `BrowserRouter`.
+
+### `main.jsx`
+
+```jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import { BrowserRouter } from "react-router-dom";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
+
+```
+
+## 3. Add Sidebar Styling
 
 Open `index.css` and add the following Tailwind CSS component styles.
 
@@ -368,7 +441,7 @@ Open `index.css` and add the following Tailwind CSS component styles.
 }
 ```
 
-## 3. Configure MongoDB Connection
+## 4. Configure MongoDB Connection
 
 Create `configdb.js` inside the `server/config` folder to configure the MongoDB connection.
 
@@ -392,7 +465,7 @@ export const connection = async () => {
 ```
 
 
-## 4. Create A Basic Express Server
+## 5. Create A Basic Express Server
 
 Create `index.js` inside the `server` folder.
 
@@ -414,7 +487,7 @@ app.listen(PORT);
 
 ```
 
-## 5. Create Add Task API
+## 6. Create Add Task API
 
 Add the following API in `server/index.js` to save a new task in MongoDB.
 
@@ -467,7 +540,7 @@ app.listen(PORT);
 ```
 
 
-## 6. Create Add Task Component
+## 7. Create Add Task Component
 
 Create `AddTask.jsx` inside the `Pages` folder.
 
@@ -634,7 +707,7 @@ const AddTask = () => {
 export default AddTask;
 ```
 
-## 7. Add Add Task Styling
+## 8. Add Add Task Styling
 
 Open `index.css` and add the following Tailwind CSS component styles.
 
@@ -849,7 +922,7 @@ Open `index.css` and add the following Tailwind CSS component styles.
 ```
 
 
-## 8. Create Get Tasks API
+## 9. Create Get Tasks API
 
 Add the following `GET` API in `server/index.js` to fetch all tasks from MongoDB and display them on the **My Task** page.
 
@@ -903,7 +976,7 @@ app.listen(PORT);
 
 
 
-## 9. Create My Task Component
+## 10. Create My Task Component
 
 Create `MyTask.jsx` inside the `Pages` folder.
 
@@ -1139,7 +1212,7 @@ export default MyTask;
 
 ```
 
-## 10. Add My Task Styling
+## 11. Add My Task Styling
 
 Open `index.css` and add the following Tailwind CSS component styles.
 
