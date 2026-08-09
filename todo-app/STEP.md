@@ -252,6 +252,8 @@ const Sidebar = () => {
 
 export default Sidebar;
 
+```jsx
+
 
 
 ## 2. Add Sidebar Styling
@@ -347,3 +349,5 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
 }
+
+```css
