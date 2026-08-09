@@ -46,15 +46,15 @@ const Sidebar = () => {
 
         <li
           onClick={() => navigate("/today_task")}
-          className={getStyle("/today")}
+          className={getStyle("/today_task")}
         >
           <CalendarTodayOutlinedIcon fontSize="small" />
           <span>Today</span>
         </li>
 
         <li
-          onClick={() => navigate("/important-task")}
-          className={getStyle("/important")}
+          onClick={() => navigate("/important_task")}
+          className={getStyle("/important_task")}
         >
           <GradeOutlinedIcon fontSize="small" />
           <span>Important</span>
@@ -62,7 +62,7 @@ const Sidebar = () => {
 
         <li
           onClick={() => navigate("/completed_task")}
-          className={getStyle("/completed")}
+          className={getStyle("/completed_task")}
         >
           <CheckCircleOutlinedIcon fontSize="small" />
           <span>Completed</span>
@@ -70,7 +70,7 @@ const Sidebar = () => {
 
         <li
           onClick={() => navigate("/all_tasks")}
-          className={getStyle("/all_task")}
+          className={getStyle("/all_tasks")}
         >
           <AnalyticsOutlinedIcon fontSize="small" />
           <span>All Task</span>

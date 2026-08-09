@@ -24,7 +24,7 @@ const App = () => {
           <Route path="/my_task" element={<MyTask />} />
           <Route path="/add_task" element={<AddTask />} />
           <Route path="/today_task" element={<Today />} />
-          <Route path="/important-task" element={<Important />} />
+          <Route path="/important_task" element={<Important />} />
           <Route path="/completed_task" element={<Completed />} />
           <Route path="/all_tasks" element={<AllTasks />} />
         </Routes>

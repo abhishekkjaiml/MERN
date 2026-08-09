@@ -372,7 +372,8 @@
 
   .task-left-content {
     @apply flex
-    flex-col;
+    flex-col
+    max-w-[600px];
   }
 
 
