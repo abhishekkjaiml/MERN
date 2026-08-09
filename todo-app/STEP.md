@@ -473,7 +473,7 @@ Create `AddTask.jsx` inside the `Pages` folder.
 
 ### `AddTask.jsx`
 
-````jsx
+```jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -632,7 +632,6 @@ const AddTask = () => {
 };
 
 export default AddTask;
-
 ```
 
 ## 7. Add Add Task Styling
@@ -641,7 +640,7 @@ Open `index.css` and add the following Tailwind CSS component styles.
 
 ### `index.css`
 
-````css
+```css
 @layer components {
 
   /* Page */
