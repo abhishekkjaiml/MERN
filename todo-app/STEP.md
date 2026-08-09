@@ -388,3 +388,24 @@ export const connection = async () => {
   const connect = await client.connect();
   return await connect.db(dbName);
 };
+
+
+## 4. Create A Basic Express Server
+
+Create `index.js` inside the `server` folder.
+
+### `index.js`
+
+```js
+import express from "express";
+import "dotenv/config";
+
+const PORT = process.env.PORT;
+const app = express();
+
+// Test
+app.get("/", (req, resp) => {
+  resp.send("Server Started");
+});
+
+app.listen(PORT);
