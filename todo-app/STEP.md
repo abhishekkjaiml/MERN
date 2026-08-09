@@ -900,3 +900,557 @@ app.get("/", (req, resp) => {
 app.listen(PORT);
 
 ```
+
+
+
+## 9. Create My Task Component
+
+Create `MyTask.jsx` inside the `Pages` folder.
+
+### `MyTask.jsx`
+
+```jsx
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
+import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
+
+const MyTask = () => {
+  const navigate = useNavigate();
+
+  const [addTaskData, setAddTaskData] = useState([]);
+  const [showMenu, setShowMenu] = useState(null);
+
+  useEffect(() => {
+    getListData();
+  }, []);
+
+  const getListData = async () => {
+    let list = await fetch("http://localhost:5000/task", {
+      credentials: "include",
+    });
+
+    list = await list.json();
+
+    if (list.success) {
+      setAddTaskData(list.result);
+    }
+  };
+
+  return (
+    <div>
+
+      {/* Header */}
+      <header className="my-task-header">
+
+        <div>
+          <h1>My Tasks</h1>
+
+          <p className="my-task-header-subtitle">
+            Manage and organize all your tasks
+          </p>
+        </div>
+
+        <button
+          onClick={() => navigate("/add_task")}
+          type="button"
+          className="add-task-button"
+        >
+          <AddOutlinedIcon fontSize="small" />
+          Add Task
+        </button>
+
+      </header>
+
+      {/* Main container */}
+      <main className="my-task-main">
+
+        {/* Stats */}
+        <section className="task-stats">
+
+          {/* Total */}
+          <div className="task-stat-card">
+            <p className="task-stat-label">
+              Total Tasks
+            </p>
+
+            <h2 className="task-stat-number task-total-number">
+              {addTaskData.length}
+            </h2>
+
+            <p className="task-stat-description">
+              All your tasks
+            </p>
+          </div>
+
+          {/* Completed */}
+          <div className="task-stat-card">
+            <p className="task-stat-label">
+              Completed
+            </p>
+
+            <h2 className="task-stat-number task-completed-number">
+              {addTaskData.length * 0}
+            </h2>
+
+            <p className="task-stat-description">
+              Tasks completed
+            </p>
+          </div>
+
+          {/* Pending */}
+          <div className="task-stat-card">
+            <p className="task-stat-label">
+              Pending
+            </p>
+
+            <h2 className="task-stat-number task-pending-number">
+              {addTaskData.length}
+            </h2>
+
+            <p className="task-stat-description">
+              Tasks remaining
+            </p>
+          </div>
+
+        </section>
+
+        {/* Task List */}
+        <section className="task-list">
+
+          {addTaskData?.map((item, index) => (
+
+            <div
+              key={item._id}
+              className="task-item"
+            >
+
+              <ul className="task-card">
+
+                {/* Left Side */}
+                <div className="task-left">
+
+                  <div>
+                    <li>
+                      <input
+                        type="checkbox"
+                        className="task-checkbox"
+                      />
+                    </li>
+                  </div>
+
+                  <div className="task-left-content">
+
+                    <li className="task-title">
+                      {item.title}
+                    </li>
+
+                    <li className="task-description">
+                      {item.description}
+                    </li>
+
+                    <li className="task-category">
+                      Work
+                    </li>
+
+                  </div>
+
+                </div>
+
+                {/* Right Side */}
+                <div className="task-right">
+
+                  {/* Level */}
+                  <li className="task-level">
+                    <ArrowUpwardOutlinedIcon fontSize="small" />
+                    Level
+                  </li>
+
+                  {/* Date */}
+                  <li className="task-date">
+                    Aug 09
+                  </li>
+
+                  {/* More Button */}
+                  <div className="task-more-wrapper">
+
+                    <button
+                      onClick={() =>
+                        setShowMenu(
+                          showMenu === item._id
+                            ? null
+                            : item._id
+                        )
+                      }
+                      className="task-more-button"
+                    >
+                      <MoreVertOutlinedIcon className="task-more-icon" />
+                    </button>
+
+                    {/* Dropdown */}
+                    {showMenu === item._id && (
+
+                      <ul className="task-dropdown">
+
+                        <li
+                          onClick={() => {
+                            console.log("Edit", item._id);
+                            setShowMenu(null);
+                          }}
+                          className="task-edit"
+                        >
+                          Edit
+                        </li>
+
+                        <li
+                          onClick={() => {
+                            console.log("Delete", item._id);
+                            setShowMenu(null);
+                          }}
+                          className="task-delete"
+                        >
+                          Delete
+                        </li>
+
+                      </ul>
+
+                    )}
+
+                  </div>
+
+                </div>
+
+              </ul>
+
+            </div>
+
+          ))}
+
+        </section>
+
+      </main>
+
+    </div>
+  );
+};
+
+export default MyTask;
+
+```
+
+## 10. Add My Task Styling
+
+Open `index.css` and add the following Tailwind CSS component styles.
+
+### `index.css`
+
+```css
+@layer component {
+
+  /* =======================================================
+     MY TASK
+  ======================================================= */
+
+  /* Header */
+
+  .my-task-header {
+    @apply flex
+    flex-col
+    gap-4
+    border-b
+    border-slate-200
+    bg-white
+    px-5 py-5
+    sm:flex-row
+    sm:items-center
+    sm:justify-between
+    md:px-8;
+  }
+
+  .my-task-header-title {
+    @apply text-2xl
+    font-bold
+    text-slate-900
+    md:text-3xl;
+  }
+
+  .my-task-header-subtitle {
+    @apply mt-1
+    text-sm
+    text-slate-500;
+  }
+
+  /* Add Task Button */
+
+  .my-task-add-button {
+    @apply flex
+    w-full
+    items-center
+    justify-center
+    gap-2
+    rounded-xl
+    bg-indigo-600
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-white
+    transition
+    hover:bg-indigo-700
+    sm:w-auto;
+  }
+
+  /* Main */
+
+  .my-task-main {
+    @apply px-5 py-6
+    md:px-8
+    md:py-8;
+  }
+
+  /* Stats */
+
+  .task-stats {
+    @apply mb-8
+    grid
+    grid-cols-1
+    gap-4
+    sm:grid-cols-3;
+  }
+
+  /* Stat Card */
+
+  .task-stat-card {
+    @apply rounded-2xl
+    border
+    border-slate-200
+    bg-white
+    p-5
+    shadow-sm;
+  }
+
+  .task-stat-label {
+    @apply text-sm
+    font-medium
+    text-slate-500;
+  }
+
+  .task-stat-number {
+    @apply mt-2
+    text-3xl
+    font-bold;
+  }
+
+  .task-total-number {
+    @apply text-slate-900;
+  }
+
+  .task-completed-number {
+    @apply text-emerald-600;
+  }
+
+  .task-pending-number {
+    @apply text-orange-500;
+  }
+
+  .task-stat-description {
+    @apply mt-1
+    text-xs
+    text-slate-400;
+  }
+
+  /* Task List */
+
+  .task-list {
+    @apply w-full;
+  }
+
+  .task-item {
+    @apply my-5;
+  }
+
+  /* Task Card */
+
+  .task-card {
+    @apply flex
+    flex-wrap
+    justify-between
+    rounded-md
+    border
+    border-gray-200
+    bg-white
+    p-3
+    shadow-2xs/20;
+  }
+
+  /* Task Left */
+
+  .task-left {
+    @apply mx-2
+    flex
+    items-center
+    gap-5;
+  }
+
+  .task-left-content {
+    @apply flex
+    max-w-[600px]
+    flex-col;
+  }
+
+  /* Checkbox */
+
+  .task-checkbox {
+    @apply relative
+    h-5
+    w-5
+    appearance-none
+    rounded-full
+    border-2
+    border-gray-300
+    transition-all
+    duration-200
+    checked:border-blue-500
+    checked:bg-blue-500;
+  }
+
+  .task-checkbox::before {
+    content: "";
+
+    @apply absolute
+    left-[5px]
+    top-[2px]
+    h-3
+    w-1.5
+    rotate-45
+    border-b-2
+    border-r-2
+    border-white
+    opacity-0;
+  }
+
+  .task-checkbox:checked::before {
+    @apply opacity-100;
+  }
+
+  /* Task Title */
+
+  .task-title {
+    @apply text-[15px]
+    font-semibold;
+  }
+
+  /* Description */
+
+  .task-description {
+    @apply text-[13px];
+  }
+
+  /* Category */
+
+  .task-category {
+    @apply mt-2
+    flex
+    w-[45px]
+    flex-wrap
+    items-center
+    justify-center
+    rounded-full
+    border
+    bg-yellow-200
+    px-1
+    py-0.5
+    text-[13px]
+    font-semibold
+    text-yellow-600;
+  }
+
+  /* Right Side */
+
+  .task-right {
+    @apply flex
+    flex-wrap
+    items-center
+    gap-4;
+  }
+
+  /* Level */
+
+  .task-level {
+    @apply flex
+    items-center
+    justify-center
+    rounded-full
+    border
+    bg-red-200
+    px-4
+    py-1.5
+    font-semibold
+    text-red-600;
+  }
+
+  /* Date */
+
+  .task-date {
+    @apply text-slate-900;
+  }
+
+  /* More Button */
+
+  .task-more-wrapper {
+    @apply relative;
+  }
+
+  .task-more-button {
+    @apply flex
+    h-9
+    w-9
+    items-center
+    justify-center
+    rounded-lg
+    transition
+    hover:bg-slate-100;
+  }
+
+  .task-more-icon {
+    @apply text-slate-600;
+  }
+
+  /* Dropdown */
+
+  .task-dropdown {
+    @apply absolute
+    right-0
+    top-11
+    z-50
+    w-32
+    overflow-hidden
+    rounded-lg
+    border
+    border-slate-200
+    bg-white
+    py-1
+    shadow-lg;
+  }
+
+  .task-edit {
+    @apply cursor-pointer
+    px-4
+    py-2
+    text-sm
+    text-slate-700
+    hover:bg-slate-50;
+  }
+
+  .task-delete {
+    @apply cursor-pointer
+    px-4
+    py-2
+    text-sm
+    text-red-600
+    hover:bg-red-50;
+  }
+
+}
+
+```
