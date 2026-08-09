@@ -465,3 +465,386 @@ app.get("/", (req, resp) => {
 app.listen(PORT);
 
 ```
+
+
+## 6. Create Add Task Component
+
+Create `AddTask.jsx` inside the `Pages` folder.
+
+### `AddTask.jsx`
+
+````jsx
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const AddTask = () => {
+  const navigte = useNavigate();
+
+  const [addTaskData, setAddTaskData] = useState();
+
+  const handleTitleChange = (e) => {
+    setAddTaskData({
+      ...addTaskData,
+      title: e.target.value,
+    });
+  };
+
+  const handleDescriptionChange = (e) => {
+    setAddTaskData({
+      ...addTaskData,
+      description: e.target.value,
+    });
+  };
+
+  const handleAddTaskBtn = async () => {
+    let result = await fetch("http://localhost:5000/add-task", {
+      method: "post",
+      body: JSON.stringify(addTaskData),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
+
+    result = await result.json();
+
+    if (result) {
+      navigte("/my_task");
+      console.log("new task added");
+    }
+  };
+
+  return (
+    <div className="add-task-page">
+
+      {/* Main Container */}
+      <div className="add-task-container">
+
+        {/* Header */}
+        <div className="add-task-header">
+
+          <h1 className="add-task-title">
+            Add New Task
+          </h1>
+
+          <p className="add-task-subtitle">
+            Create a new task and keep your work organized.
+          </p>
+
+        </div>
+
+        {/* Title & Description */}
+        <div className="add-task-main-fields">
+
+          <div>
+            <label className="form-label">
+              Task Title
+            </label>
+
+            <input
+              onChange={handleTitleChange}
+              className="form-input"
+              type="text"
+              placeholder="Enter task title"
+            />
+          </div>
+
+          <div>
+            <label className="form-label">
+              Description
+            </label>
+
+            <textarea
+              onChange={handleDescriptionChange}
+              className="form-textarea"
+              placeholder="Enter task description"
+            />
+          </div>
+
+        </div>
+
+        {/* Label & Priority */}
+        <div className="task-options">
+
+          <div>
+            <label className="option-label">
+              Label
+            </label>
+
+            <input
+              type="text"
+              placeholder="Select label"
+              className="option-input"
+            />
+          </div>
+
+          <div>
+            <label className="option-label">
+              Priority
+            </label>
+
+            <input
+              type="text"
+              placeholder="Select priority"
+              className="option-input"
+            />
+          </div>
+
+        </div>
+
+        {/* Due Date */}
+        <div className="due-date-section">
+
+          <label className="option-label">
+            Due Date (Optional)
+          </label>
+
+          <input
+            type="text"
+            placeholder="May-10-2026"
+            className="option-input"
+          />
+
+        </div>
+
+        {/* Buttons */}
+        <div className="add-task-actions">
+
+          <button
+            onClick={() => navigte("/my_task")}
+            className="cancel-button"
+          >
+            Cancel
+          </button>
+
+          <button
+            onClick={handleAddTaskBtn}
+            className="add-task-button"
+          >
+            Add Task
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+};
+
+export default AddTask;
+
+```
+
+## 7. Add Add Task Styling
+
+Open `index.css` and add the following Tailwind CSS component styles.
+
+### `index.css`
+
+````css
+@layer components {
+
+  /* Page */
+
+  .add-task-page {
+    @apply relative
+    min-h-screen
+    w-full
+    bg-slate-50
+    px-5 py-6
+    md:px-8
+    md:py-8;
+  }
+
+  /* Main Container */
+
+  .add-task-container {
+    @apply mx-auto
+    w-full
+    max-w-4xl
+    rounded-2xl
+    border
+    border-slate-200
+    bg-white
+    shadow-sm;
+  }
+
+  /* Header */
+
+  .add-task-header {
+    @apply border-b
+    border-slate-200
+    px-6 py-5
+    md:px-8;
+  }
+
+  .add-task-title {
+    @apply text-2xl
+    font-bold
+    text-slate-900
+    md:text-3xl;
+  }
+
+  .add-task-subtitle {
+    @apply mt-1
+    text-sm
+    text-slate-500;
+  }
+
+  /* Main Fields */
+
+  .add-task-main-fields {
+    @apply space-y-5
+    px-6 py-6
+    md:px-8;
+  }
+
+  /* Form Label */
+
+  .form-label {
+    @apply mb-2
+    block
+    text-sm
+    font-semibold
+    text-slate-700;
+  }
+
+  /* Form Input */
+
+  .form-input {
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
+  }
+
+  /* Textarea */
+
+  .form-textarea {
+    @apply min-h-[140px]
+    w-full
+    resize-none
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    leading-6
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
+  }
+
+  /* Label & Priority */
+
+  .task-options {
+    @apply grid
+    grid-cols-1
+    gap-5
+    px-6
+    pb-6
+    md:grid-cols-2
+    md:px-8;
+  }
+
+  .option-label {
+    @apply mb-2
+    block
+    text-sm
+    font-semibold
+    text-slate-700;
+  }
+
+  .option-input {
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
+  }
+
+  /* Due Date */
+
+  .due-date-section {
+    @apply px-6
+    pb-6
+    md:px-8;
+  }
+
+  /* Buttons */
+
+  .add-task-actions {
+    @apply flex
+    flex-col-reverse
+    gap-3
+    border-t
+    border-slate-200
+    px-6 py-5
+    sm:flex-row
+    sm:justify-end
+    md:px-8;
+  }
+
+  /* Cancel */
+
+  .cancel-button {
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-slate-600
+    transition
+    hover:bg-slate-50
+    hover:text-slate-800
+    sm:w-auto;
+  }
+
+  /* Add Task */
+
+  .add-task-button {
+    @apply w-full
+    rounded-xl
+    bg-violet-600
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-white
+    shadow-sm
+    transition
+    hover:bg-violet-700
+    hover:shadow-md
+    active:scale-[0.98]
+    sm:w-auto;
+  }
+
+}
+
+```
