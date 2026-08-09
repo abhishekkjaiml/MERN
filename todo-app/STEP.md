@@ -847,3 +847,56 @@ Open `index.css` and add the following Tailwind CSS component styles.
 }
 
 ```
+
+
+## 8. Create Get Tasks API
+
+Add the following `GET` API in `server/index.js` to fetch all tasks from MongoDB and display them on the **My Task** page.
+
+### `index.js`
+
+```js
+import express from "express";
+import "dotenv/config";
+import { connection, collectionName } from "./config/configdb.js";
+import cors from "cors";
+
+const PORT = process.env.PORT;
+const app = express();
+
+app.use(express.json());
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+
+app.get("/task", async (req, resp) => {
+  const db = await connection();
+  const collection = await db.collection(collectionName);
+  const result = await collection.find().toArray();
+
+  if (result) {
+    resp.send({
+      message: "task list fatched",
+      success: true,
+      result,
+    });
+  } else {
+    resp.send({
+      message: "error try after sometime",
+      success: false,
+    });
+  }
+});
+
+// Test
+app.get("/", (req, resp) => {
+  resp.send("Server Started");
+});
+
+app.listen(PORT);
+
+```
