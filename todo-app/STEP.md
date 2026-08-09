@@ -17,50 +17,61 @@ The application uses **React.js** for the frontend, **Node.js and Express.js** f
 - [⚙️ Installation & Setup](#️-installation--setup)
 - [🚀 Running the Project](#-running-the-project)
 
-
 ## ⚙️ Project Setup
 
 ### 1. Create Project Folder
 
 Create the main project folder and navigate into it:
 
+```bash
 mkdir todo-app
 cd todo-app
+```
 
 ### 2. Create Client
 
 Create the React frontend using Vite:
 
+```bash
 npm create vite@latest client -- --template react
 cd client
 npm install
 cd ..
+```
 
 ### 3. Create Server
 
 Create the backend folder:
 
+```bash
 mkdir server
 cd server
 npm init -y
 npm install express mongodb cors dotenv jsonwebtoken cookie-parser
 npm install nodemon
+```
 
 Add `"type": "module"` to the `server/package.json`:
 
+```json
 "type": "module"
+```
 
 This allows the server to use **ES Modules** with `import` and `export` instead of CommonJS `require()`.
 
+```bash
 cd ..
+```
 
 ### 4. Environment Variables
 
 Create a `.env` file inside the `server` folder:
 
+```env
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+```
 
 ### 5. Run the Project
 
@@ -68,16 +79,21 @@ Open two terminals.
 
 **Client:**
 
+```bash
 cd todo-app/client
 npm run dev
+```
 
 **Server:**
 
+```bash
 cd todo-app/server
 npx nodemon index.js
+```
 
 ### 📁 Project Structure
 
+```text
 todo-app/
 │
 ├── client/
@@ -98,9 +114,9 @@ todo-app/
 │   └── package.json
 │
 └── README.md
+```
 
 The **client** handles the React-based user interface, while the **server** manages the Express API, MongoDB database operations, and JWT authentication.
-
 
 ## 1. Create A Sidebar Component
 
@@ -251,6 +267,7 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+```
 
 ## 2. Add Sidebar Styling
 
@@ -349,3 +366,4 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
 }
+```
