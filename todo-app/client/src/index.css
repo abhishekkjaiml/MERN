@@ -1,173 +1,789 @@
 @import "tailwindcss";
 
-body{
-    @apply bg-gray-100
-}
 
-asideBtn{
-    @apply flex flex-wrap my-2 text-[14px] font-bold items-center px-3 py-2 gap-2 text-gray-700   hover:text-blue-600 hover:border-blue-600 hover:border rounded hover:bg-blue-50
-}
+/* =========================================================
+   BASE
+========================================================= */
 
-@layer components {
-  .asideBtn {
-    @apply flex flex-wrap my-2 text-[12px] font-bold items-center px-2 py-1 gap-2 text-gray-700   hover:text-blue-600 hover:border-blue-600 hover:border rounded hover:bg-blue-50 
+@layer base {
+
+  * {
+    box-sizing: border-box;
   }
-}
 
-@layer components {
-  .btn2 {
-    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  body {
+    @apply m-0 bg-slate-50 font-sans;
   }
+
 }
 
-@layer components {
-    .btn {
-        @apply border text-[14px] flex flex-wrap justify-center items-center px-3 py-2 rounded-md text-white bg-blue-700 pr-5 font-bold hover:cursor-pointer
-    }
-}
+
+/* =========================================================
+   COMPONENTS
+========================================================= */
 
 @layer components {
 
-  /* ================================
-     Add Task Wrapper
-  ================================= */
 
-  .add-task-wrapper {
-    @apply w-[83vw] flex flex-wrap justify-center items-center bg-gray-50;
+  /* =======================================================
+     SIDEBAR
+  ======================================================= */
+
+  .sidebar {
+    @apply sticky top-0
+    flex h-screen w-64
+    shrink-0
+    flex-col
+    border-r border-slate-200
+    bg-white
+    px-4 py-5;
   }
 
 
-  /* ================================
-     Add Task Card
-  ================================= */
+  /* Logo */
 
-  .add-task-card {
-    @apply flex flex-col bg-white w-[400px] h-[480px] p-5 rounded-md relative shadow-2xs/20;
+  .sidebar-logo {
+    @apply mb-7
+    flex
+    items-center
+    gap-3
+    px-2;
+  }
+
+  .sidebar-logo-img {
+    @apply w-40
+    object-contain;
   }
 
 
-  /* ================================
-     Header
-  ================================= */
+  /* Navigation */
+
+  .sidebar-navigation {
+    @apply flex
+    flex-col
+    gap-2;
+  }
+
+  .sidebar-nav-item {
+    @apply flex
+    items-center
+    gap-2
+    rounded-lg
+    px-3 py-2
+    text-[14px]
+    font-medium
+    cursor-pointer
+    transition-all
+    duration-200;
+  }
+
+
+  /* Active */
+
+  .sidebar-nav-active {
+    @apply bg-violet-600
+    text-white
+    shadow-md;
+  }
+
+
+  /* Inactive */
+
+  .sidebar-nav-inactive {
+    @apply text-slate-700
+    hover:bg-violet-100
+    hover:text-violet-600;
+  }
+
+
+  /* Labels */
+
+  .sidebar-labels {
+    @apply mt-8;
+  }
+
+  .sidebar-label-header {
+    @apply mb-3
+    flex
+    items-center
+    justify-between
+    px-3;
+  }
+
+  .sidebar-label-title {
+    @apply text-xs
+    font-semibold
+    uppercase
+    tracking-wider
+    text-slate-400;
+  }
+
+
+  /* Label Add Button */
+
+  .sidebar-label-add-button {
+    @apply flex
+    h-7 w-7
+    items-center
+    justify-center
+    rounded-md
+    text-slate-400
+    transition-all
+    duration-200
+    hover:bg-violet-100
+    hover:text-violet-600;
+  }
+
+
+  /* Label Items */
+
+  .sidebar-label-item {
+    @apply flex
+    cursor-pointer
+    items-center
+    gap-2
+    rounded-lg
+    px-3 py-2
+    text-sm
+    text-slate-700
+    transition-all
+    duration-200
+    hover:bg-violet-100
+    hover:text-violet-600;
+  }
+
+
+  /* Add Label */
+
+  .sidebar-add-label {
+    @apply mt-2
+    flex
+    w-full
+    items-center
+    gap-2
+    rounded-lg
+    px-3 py-2
+    text-sm
+    text-slate-500
+    transition-all
+    duration-200
+    hover:bg-violet-100
+    hover:text-violet-600;
+  }
+
+
+  /* User */
+
+  .sidebar-user {
+    @apply mt-auto
+    flex
+    items-center
+    gap-3
+    border-t
+    border-slate-200
+    px-2
+    pt-4;
+  }
+
+  .sidebar-user-avatar {
+    @apply flex
+    h-10 w-10
+    shrink-0
+    items-center
+    justify-center
+    rounded-full
+    bg-violet-100
+    text-sm
+    font-bold
+    text-violet-600;
+  }
+
+  .sidebar-user-info {
+    @apply min-w-0;
+  }
+
+  .sidebar-user-info h3 {
+    @apply truncate
+    text-sm
+    font-semibold
+    text-slate-800;
+  }
+
+  .sidebar-user-info p {
+    @apply mt-0.5
+    truncate
+    text-xs
+    text-slate-400;
+  }
+
+
+
+  /* =======================================================
+     MY TASK
+  ======================================================= */
+
+
+  /* Header */
+
+  .my-task-header {
+    @apply flex
+    flex-col
+    gap-4
+    border-b
+    border-slate-200
+    bg-white
+    px-5 py-5
+    sm:flex-row
+    sm:items-center
+    sm:justify-between
+    md:px-8;
+  }
+
+  .my-task-header-title {
+    @apply text-2xl
+    font-bold
+    text-slate-900
+    md:text-3xl;
+  }
+
+  .my-task-header-subtitle {
+    @apply mt-1
+    text-sm
+    text-slate-500;
+  }
+
+
+  /* Add Task Button */
+
+  .my-task-add-button {
+    @apply flex
+    w-full
+    items-center
+    justify-center
+    gap-2
+    rounded-xl
+    bg-indigo-600
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-white
+    transition
+    hover:bg-indigo-700
+    sm:w-auto;
+  }
+
+
+  /* Main */
+
+  .my-task-main {
+    @apply px-5 py-6
+    md:px-8
+    md:py-8;
+  }
+
+
+  /* Stats */
+
+  .task-stats {
+    @apply mb-8
+    grid
+    grid-cols-1
+    gap-4
+    sm:grid-cols-3;
+  }
+
+
+  /* Stat Card */
+
+  .task-stat-card {
+    @apply rounded-2xl
+    border
+    border-slate-200
+    bg-white
+    p-5
+    shadow-sm;
+  }
+
+  .task-stat-label {
+    @apply text-sm
+    font-medium
+    text-slate-500;
+  }
+
+  .task-stat-number {
+    @apply mt-2
+    text-3xl
+    font-bold;
+  }
+
+  .task-total-number {
+    @apply text-slate-900;
+  }
+
+  .task-completed-number {
+    @apply text-emerald-600;
+  }
+
+  .task-pending-number {
+    @apply text-orange-500;
+  }
+
+  .task-stat-description {
+    @apply mt-1
+    text-xs
+    text-slate-400;
+  }
+
+
+  /* Task List */
+
+  .task-list {
+    @apply w-full;
+  }
+
+  .task-item {
+    @apply my-5;
+  }
+
+
+  /* Task Card */
+
+  .task-card {
+    @apply flex
+    flex-wrap
+    justify-between
+    rounded-md
+    border
+    border-gray-200
+    bg-white
+    p-3
+    shadow-2xs/20;
+  }
+
+
+  /* Task Left */
+
+  .task-left {
+    @apply mx-2
+    flex
+    items-center
+    gap-5;
+  }
+
+  .task-left-content {
+    @apply flex
+    flex-col;
+  }
+
+
+  /* Checkbox */
+
+  .task-checkbox {
+    @apply relative
+    h-5
+    w-5
+    appearance-none
+    rounded-full
+    border-2
+    border-gray-300
+    transition-all
+    duration-200
+    checked:border-blue-500
+    checked:bg-blue-500;
+  }
+
+  .task-checkbox::before {
+    content: "";
+
+    @apply absolute
+    left-[5px]
+    top-[2px]
+    h-3
+    w-1.5
+    rotate-45
+    border-b-2
+    border-r-2
+    border-white
+    opacity-0;
+  }
+
+  .task-checkbox:checked::before {
+    @apply opacity-100;
+  }
+
+
+  /* Task Title */
+
+  .task-title {
+    @apply text-[15px]
+    font-semibold;
+  }
+
+
+  /* Description */
+
+  .task-description {
+    @apply text-[13px];
+  }
+
+
+  /* Category */
+
+  .task-category {
+    @apply mt-2
+    flex
+    w-[45px]
+    flex-wrap
+    items-center
+    justify-center
+    rounded-full
+    border
+    bg-yellow-200
+    px-1
+    py-0.5
+    text-[13px]
+    font-semibold
+    text-yellow-600;
+  }
+
+
+  /* Right Side */
+
+  .task-right {
+    @apply flex
+    flex-wrap
+    items-center
+    gap-4;
+  }
+
+
+  /* Level */
+
+  .task-level {
+    @apply flex
+    items-center
+    justify-center
+    rounded-full
+    border
+    bg-red-200
+    px-4
+    py-1.5
+    font-semibold
+    text-red-600;
+  }
+
+
+  /* Date */
+
+  .task-date {
+    @apply text-slate-900;
+  }
+
+
+  /* More Button */
+
+  .task-more-wrapper {
+    @apply relative;
+  }
+
+  .task-more-button {
+    @apply flex
+    h-9
+    w-9
+    items-center
+    justify-center
+    rounded-lg
+    transition
+    hover:bg-slate-100;
+  }
+
+  .task-more-icon {
+    @apply text-slate-600;
+  }
+
+
+  /* Dropdown */
+
+  .task-dropdown {
+    @apply absolute
+    right-0
+    top-11
+    z-50
+    w-32
+    overflow-hidden
+    rounded-lg
+    border
+    border-slate-200
+    bg-white
+    py-1
+    shadow-lg;
+  }
+
+  .task-edit {
+    @apply cursor-pointer
+    px-4
+    py-2
+    text-sm
+    text-slate-700
+    hover:bg-slate-50;
+  }
+
+  .task-delete {
+    @apply cursor-pointer
+    px-4
+    py-2
+    text-sm
+    text-red-600
+    hover:bg-red-50;
+  }
+
+
+
+  /* =======================================================
+     ADD TASK
+  ======================================================= */
+
+
+  /* Page */
+
+  .add-task-page {
+    @apply relative
+    min-h-screen
+    w-full
+    bg-slate-50
+    px-5 py-6
+    md:px-8
+    md:py-8;
+  }
+
+
+  /* Main Container */
+
+  .add-task-container {
+    @apply mx-auto
+    w-full
+    max-w-4xl
+    rounded-2xl
+    border
+    border-slate-200
+    bg-white
+    shadow-sm;
+  }
+
+
+  /* Header */
 
   .add-task-header {
-    @apply flex mb-2;
+    @apply border-b
+    border-slate-200
+    px-6 py-5
+    md:px-8;
   }
 
   .add-task-title {
-    @apply text-[20px] font-bold;
+    @apply text-2xl
+    font-bold
+    text-slate-900
+    md:text-3xl;
+  }
+
+  .add-task-subtitle {
+    @apply mt-1
+    text-sm
+    text-slate-500;
   }
 
 
-  /* ================================
-     Main Fields
-  ================================= */
+  /* Main Fields */
 
   .add-task-main-fields {
-    @apply flex flex-col;
+    @apply space-y-5
+    px-6 py-6
+    md:px-8;
   }
 
 
-  /* ================================
-     Labels
-  ================================= */
+  /* Form Label */
 
   .form-label {
-    @apply text-[14px] font-bold mb-1.5 mt-1.5;
+    @apply mb-2
+    block
+    text-sm
+    font-semibold
+    text-slate-700;
   }
 
 
-  /* ================================
-     Main Inputs
-  ================================= */
+  /* Form Input */
 
   .form-input {
-    @apply border p-1.5 mt-1 rounded outline-none placeholder:text-[14px];
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
   }
 
-  .form-input:focus {
-    @apply border-blue-500;
-  }
 
-
-  /* ================================
-     Textarea
-  ================================= */
+  /* Textarea */
 
   .form-textarea {
-    @apply border p-1.5 mt-1 rounded min-h-[80px] outline-none resize-none placeholder:text-[14px];
+    @apply min-h-[140px]
+    w-full
+    resize-none
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    leading-6
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
   }
 
-  .form-textarea:focus {
-    @apply border-blue-500;
-  }
 
-
-  /* ================================
-     Label & Priority
-  ================================= */
+  /* Label & Priority */
 
   .task-options {
-    @apply flex mt-2 justify-between ;
+    @apply grid
+    grid-cols-1
+    gap-5
+    px-6
+    pb-6
+    md:grid-cols-2
+    md:px-8;
   }
 
-  .task-option {
-    @apply flex flex-col w-[170px];
-  }
-
-
-  /* ================================
-     Option Labels
-  ================================= */
 
   .option-label {
-    @apply font-semibold mb-1 mt-2 text-[14px];
+    @apply mb-2
+    block
+    text-sm
+    font-semibold
+    text-slate-700;
   }
 
-
-  /* ================================
-     Option Inputs
-  ================================= */
 
   .option-input {
-    @apply px-1.5 py-1 border rounded outline-none placeholder:text-[14px];
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-4 py-3
+    text-sm
+    text-slate-800
+    outline-none
+    transition
+    placeholder:text-slate-400
+    focus:border-violet-500
+    focus:ring-2
+    focus:ring-violet-100;
   }
 
-  .option-input:focus {
-    @apply border-blue-500;
-  }
 
-
-  /* ================================
-     Due Date
-  ================================= */
+  /* Due Date */
 
   .due-date-section {
-    @apply flex flex-col;
+    @apply px-6
+    pb-6
+    md:px-8;
   }
 
 
-  /* ================================
-     Action Buttons
-  ================================= */
+  /* Buttons */
 
   .add-task-actions {
-    @apply flex flex-wrap absolute bottom-5 right-5 gap-5;
+    @apply flex
+    flex-col-reverse
+    gap-3
+    border-t
+    border-slate-200
+    px-6 py-5
+    sm:flex-row
+    sm:justify-end
+    md:px-8;
   }
 
 
-  /* ================================
-     Common Button
-  ================================= */
+  /* Cancel */
 
-  .btn {
-    @apply px-4 py-2 rounded-md font-semibold border border-gray-300 bg-blue-600 hover:bg-blue-800 transition duration-200;
+  .cancel-button {
+    @apply w-full
+    rounded-xl
+    border
+    border-slate-200
+    bg-white
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-slate-600
+    transition
+    hover:bg-slate-50
+    hover:text-slate-800
+    sm:w-auto;
   }
 
-}
 
-@layer components {
-  .cancleBtn {
-    @apply bg-gray-500
+  /* Add Task */
+
+  .add-task-button {
+    @apply w-full
+    rounded-xl
+    bg-violet-600
+    px-5 py-3
+    text-sm
+    font-semibold
+    text-white
+    shadow-sm
+    transition
+    hover:bg-violet-700
+    hover:shadow-md
+    active:scale-[0.98]
+    sm:w-auto;
   }
+
+
+
+  /* =======================================================
+     RESPONSIVE
+  ======================================================= */
+
+  @media (max-width: 640px) {
+
+    .task-card {
+      @apply gap-4;
+    }
+
+    .task-left {
+      @apply w-full;
+    }
+
+    .task-right {
+      @apply w-full
+      justify-end;
+    }
+
+    .add-task-page {
+      @apply px-3
+      py-4;
+    }
+
+  }
+
 }

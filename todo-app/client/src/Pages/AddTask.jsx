@@ -1,84 +1,103 @@
-import { Description } from "@mui/icons-material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const AddTask = () => {
+  const navigte = useNavigate();
 
-    const navigte = useNavigate()
+  const [addTaskData, setAddTaskData] = useState();
 
-    const [addTaskData, setAddTaskData] = useState();
+  const handleTitleChange = (e) => {
+    setAddTaskData({
+      ...addTaskData,
+      title: e.target.value,
+    });
+  };
 
-    const handleTitleChange = (e) => {
-        setAddTaskData({
-            ...addTaskData,
-            title: e.target.value
-        });
-    };
+  const handleDescriptionChange = (e) => {
+    setAddTaskData({
+      ...addTaskData,
+      description: e.target.value,
+    });
+  };
 
-    const handleDescriptionChange = (e) => {
-        setAddTaskData({
-            ...addTaskData,
-            description: e.target.value
-        });
-    };
+  const handleAddTaskBtn = async () => {
+    let result = await fetch("http://localhost:5000/add-task", {
+      method: "post",
+      body: JSON.stringify(addTaskData),
+      headers: {
+        "content-type": "application/json",
+      },
+    });
 
-    const handleAddTaskBtn = async () => {
-        // console.log(addTaskData)
+    result = await result.json();
 
-        let result = await fetch('http://localhost:5000/add-task',{
-            method:'post',
-            body:JSON.stringify(addTaskData),
-            headers:{
-                'content-type': 'application/json'
-            }
-        })
-
-        result = await result.json();
-        if(result){
-            navigte('/my_task')
-            console.log('new task added')
-        }
+    if (result) {
+      navigte("/my_task");
+      console.log("new task added");
     }
+  };
 
   return (
-    <div className="add-task-wrapper">
-      <div className="add-task-card">
+    <div className="add-task-page">
+
+      {/* Main Container */}
+      <div className="add-task-container">
 
         {/* Header */}
         <div className="add-task-header">
-          <h1 className="add-task-title">Add New Task</h1>
+
+          <h1 className="add-task-title">
+            Add New Task
+          </h1>
+
+          <p className="add-task-subtitle">
+            Create a new task and keep your work organized.
+          </p>
+
         </div>
+
 
         {/* Title & Description */}
         <div className="add-task-main-fields">
 
-          <label className="form-label">
-            Task Title
-          </label>
+          <div>
 
-          <input
-            onChange={handleTitleChange}
-            className="form-input"
-            type="text"
-            placeholder="Enter task title"
-          />
+            <label className="form-label">
+              Task Title
+            </label>
 
-          <label className="form-label">
-            Description
-          </label>
+            <input
+              onChange={handleTitleChange}
+              className="form-input"
+              type="text"
+              placeholder="Enter task title"
+            />
 
-          <textarea
-            onChange={handleDescriptionChange}
-            className="form-textarea"
-            placeholder="Enter task description"
-          />
+          </div>
+
+
+          <div>
+
+            <label className="form-label">
+              Description
+            </label>
+
+            <textarea
+              onChange={handleDescriptionChange}
+              className="form-textarea"
+              placeholder="Enter task description"
+            />
+
+          </div>
 
         </div>
+
 
         {/* Label & Priority */}
         <div className="task-options">
 
-          <div className="task-option">
+          <div>
+
             <label className="option-label">
               Label
             </label>
@@ -88,9 +107,12 @@ const AddTask = () => {
               placeholder="Select label"
               className="option-input"
             />
+
           </div>
 
-          <div className="task-option">
+
+          <div>
+
             <label className="option-label">
               Priority
             </label>
@@ -100,9 +122,11 @@ const AddTask = () => {
               placeholder="Select priority"
               className="option-input"
             />
+
           </div>
 
         </div>
+
 
         {/* Due Date */}
         <div className="due-date-section">
@@ -119,22 +143,29 @@ const AddTask = () => {
 
         </div>
 
+
         {/* Buttons */}
         <div className="add-task-actions">
 
-          <button   onClick={() => navigte('/my_task')} className="btn cancleBtn">
+          <button
+            onClick={() => navigte("/my_task")}
+            className="cancel-button"
+          >
             Cancel
           </button>
 
+
           <button
-          onClick={handleAddTaskBtn} 
-          className="btn">
+            onClick={handleAddTaskBtn}
+            className="add-task-button"
+          >
             Add Task
           </button>
 
         </div>
 
       </div>
+
     </div>
   );
 };
