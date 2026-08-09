@@ -252,10 +252,6 @@ const Sidebar = () => {
 
 export default Sidebar;
 
-```jsx
-
-
-
 ## 2. Add Sidebar Styling
 
 Open `index.css` and add the following Tailwind CSS component styles.
@@ -292,7 +288,8 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
   .sidebar-nav-inactive {
-    @apply text-slate-700 hover:bg-violet-100 hover:text-violet-600;
+    @apply text-slate-700
+    hover:bg-violet-100 hover:text-violet-600;
   }
 
   .sidebar-labels {
@@ -309,20 +306,22 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
   .sidebar-label-add-button {
-    @apply flex h-7 w-7 items-center justify-center rounded-md
-    text-slate-400 transition-all duration-200
+    @apply flex h-7 w-7 items-center justify-center
+    rounded-md text-slate-400 transition-all duration-200
     hover:bg-violet-100 hover:text-violet-600;
   }
 
   .sidebar-label-item {
-    @apply flex cursor-pointer items-center gap-2 rounded-lg
-    px-3 py-2 text-sm text-slate-700 transition-all duration-200
+    @apply flex cursor-pointer items-center gap-2
+    rounded-lg px-3 py-2 text-sm text-slate-700
+    transition-all duration-200
     hover:bg-violet-100 hover:text-violet-600;
   }
 
   .sidebar-add-label {
-    @apply mt-2 flex w-full items-center gap-2 rounded-lg
-    px-3 py-2 text-sm text-slate-500 transition-all duration-200
+    @apply mt-2 flex w-full items-center gap-2
+    rounded-lg px-3 py-2 text-sm text-slate-500
+    transition-all duration-200
     hover:bg-violet-100 hover:text-violet-600;
   }
 
@@ -332,8 +331,9 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
   .sidebar-user-avatar {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center
-    rounded-full bg-violet-100 text-sm font-bold text-violet-600;
+    @apply flex h-10 w-10 shrink-0 items-center
+    justify-center rounded-full bg-violet-100
+    text-sm font-bold text-violet-600;
   }
 
   .sidebar-user-info {
@@ -349,5 +349,3 @@ Open `index.css` and add the following Tailwind CSS component styles.
   }
 
 }
-
-```css
