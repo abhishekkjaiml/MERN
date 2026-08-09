@@ -1,111 +1,173 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+body{
+    @apply bg-gray-100
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+asideBtn{
+    @apply flex flex-wrap my-2 text-[14px] font-bold items-center px-3 py-2 gap-2 text-gray-700   hover:text-blue-600 hover:border-blue-600 hover:border rounded hover:bg-blue-50
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer components {
+  .asideBtn {
+    @apply flex flex-wrap my-2 text-[12px] font-bold items-center px-2 py-1 gap-2 text-gray-700   hover:text-blue-600 hover:border-blue-600 hover:border rounded hover:bg-blue-50 
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+@layer components {
+  .btn2 {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
   }
 }
 
-body {
-  margin: 0;
+@layer components {
+    .btn {
+        @apply border text-[14px] flex flex-wrap justify-center items-center px-3 py-2 rounded-md text-white bg-blue-700 pr-5 font-bold hover:cursor-pointer
+    }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+@layer components {
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+  /* ================================
+     Add Task Wrapper
+  ================================= */
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  .add-task-wrapper {
+    @apply w-[83vw] flex flex-wrap justify-center items-center bg-gray-50;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+
+  /* ================================
+     Add Task Card
+  ================================= */
+
+  .add-task-card {
+    @apply flex flex-col bg-white w-[400px] h-[480px] p-5 rounded-md relative shadow-2xs/20;
   }
-}
-p {
-  margin: 0;
+
+
+  /* ================================
+     Header
+  ================================= */
+
+  .add-task-header {
+    @apply flex mb-2;
+  }
+
+  .add-task-title {
+    @apply text-[20px] font-bold;
+  }
+
+
+  /* ================================
+     Main Fields
+  ================================= */
+
+  .add-task-main-fields {
+    @apply flex flex-col;
+  }
+
+
+  /* ================================
+     Labels
+  ================================= */
+
+  .form-label {
+    @apply text-[14px] font-bold mb-1.5 mt-1.5;
+  }
+
+
+  /* ================================
+     Main Inputs
+  ================================= */
+
+  .form-input {
+    @apply border p-1.5 mt-1 rounded outline-none placeholder:text-[14px];
+  }
+
+  .form-input:focus {
+    @apply border-blue-500;
+  }
+
+
+  /* ================================
+     Textarea
+  ================================= */
+
+  .form-textarea {
+    @apply border p-1.5 mt-1 rounded min-h-[80px] outline-none resize-none placeholder:text-[14px];
+  }
+
+  .form-textarea:focus {
+    @apply border-blue-500;
+  }
+
+
+  /* ================================
+     Label & Priority
+  ================================= */
+
+  .task-options {
+    @apply flex mt-2 justify-between ;
+  }
+
+  .task-option {
+    @apply flex flex-col w-[170px];
+  }
+
+
+  /* ================================
+     Option Labels
+  ================================= */
+
+  .option-label {
+    @apply font-semibold mb-1 mt-2 text-[14px];
+  }
+
+
+  /* ================================
+     Option Inputs
+  ================================= */
+
+  .option-input {
+    @apply px-1.5 py-1 border rounded outline-none placeholder:text-[14px];
+  }
+
+  .option-input:focus {
+    @apply border-blue-500;
+  }
+
+
+  /* ================================
+     Due Date
+  ================================= */
+
+  .due-date-section {
+    @apply flex flex-col;
+  }
+
+
+  /* ================================
+     Action Buttons
+  ================================= */
+
+  .add-task-actions {
+    @apply flex flex-wrap absolute bottom-5 right-5 gap-5;
+  }
+
+
+  /* ================================
+     Common Button
+  ================================= */
+
+  .btn {
+    @apply px-4 py-2 rounded-md font-semibold border border-gray-300 bg-blue-600 hover:bg-blue-800 transition duration-200;
+  }
+
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@layer components {
+  .cancleBtn {
+    @apply bg-gray-500
+  }
 }
