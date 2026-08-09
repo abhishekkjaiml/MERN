@@ -367,3 +367,24 @@ Open `index.css` and add the following Tailwind CSS component styles.
 
 }
 ```
+
+## 3. Configure MongoDB Connection
+
+Create `configdb.js` inside the `server/config` folder to configure the MongoDB connection.
+
+### `configdb.js`
+
+```js
+import { MongoClient } from "mongodb";
+
+const url = "your_mongodb_connection_string";
+const dbName = "your_database_name";
+
+export const collectionName = "your_collection_name";
+
+const client = new MongoClient(url);
+
+export const connection = async () => {
+  const connect = await client.connect();
+  return await connect.db(dbName);
+};
