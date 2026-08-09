@@ -8,6 +8,10 @@ This Todo App is designed to help users efficiently manage their daily tasks. Us
 
 The application uses **React.js** for the frontend, **Node.js and Express.js** for the backend, and **MongoDB** for data storage, with **JWT Authentication** for secure user access.
 
+## 🖼️ Project Screenshot
+
+![My Task Page](./client/public/MyTaskPage.png)
+
 ## 📑 Table of Contents
 
 - [📝 Project Overview](#-project-overview)
