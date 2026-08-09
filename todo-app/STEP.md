@@ -10,7 +10,13 @@ The application uses **React.js** for the frontend, **Node.js and Express.js** f
 
 ## 🖼️ Project Screenshot
 
+### 1. My Task Page
+
 <img src="./screenshots/MyTaskPage.png" alt="My Task Page" width="100%" style="border-radius: 20px;">
+
+### 1. Add Task Page
+
+<img src="./screenshots/AddTaskPage.png" alt="My Task Page" width="100%" style="border-radius: 20px;">
 
 ## 📑 Table of Contents
 
