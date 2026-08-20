@@ -1,36 +1,59 @@
 # 🎟️ BookMySheat - Full Stack Movie Ticket Booking Platform
 
-BookMySheat is a full-stack **Movie Ticket Booking Platform** built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)** with **Clerk Authentication**. The platform also includes a **React Native mobile application**, allowing users to book movie tickets seamlessly across both web and mobile devices.
+<p align="center">
+  <img src="./client/src/assets/logo.png" alt="BookMySheat Logo" width="140" />
+</p>
+
+<h3 align="center">Book Movies. Choose Seats. Enjoy the Show.</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/React%20Native-61DAFB?logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Clerk-Authentication-6C47FF" />
-  <img src="https://img.shields.io/badge/Full%20Stack-MERN-success" />
+  A full-stack movie ticket booking platform built with MERN Stack, Clerk Authentication, and React Native.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/React%20Native-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React Native" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Clerk-Authentication-6C47FF?style=for-the-badge" alt="Clerk" />
 </p>
 
 ---
 
-## 🌐 Live Demo
+## 🌐 Project
 
-**Web Application:** Add your deployment link
+<p align="center">
+  <img src="https://img.shields.io/badge/Web%20Application-MERN-000000?style=for-the-badge" alt="Web Application" />
+  <img src="https://img.shields.io/badge/Mobile%20Application-React%20Native-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="Mobile Application" />
+  <img src="https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Backend" />
+</p>
 
-**Backend API:** Add your backend deployment link
+**Web Application:** Coming Soon
 
-**Mobile App:** React Native (Android & iOS)
+**Backend API:** Coming Soon
+
+**Mobile Application:** React Native
 
 ---
 
-# 📖 Overview
+## 📸 Preview
 
-BookMySheat is a modern movie ticket booking platform designed to provide a seamless booking experience across both **Web** and **Mobile** platforms.
+<p align="center">
+  <img src="./screenshots/Home.png" alt="BookMySheat Preview" width="900" />
+</p>
 
-The application enables users to browse the latest movies, explore detailed movie information, view available show timings, select seats interactively, book tickets securely, and manage their bookings through an intuitive interface.
+---
 
-Built with the **MERN Stack** and secured using **Clerk Authentication**, the platform delivers fast performance, scalable architecture, and a consistent experience across devices.
+## 📖 Overview
+
+**BookMySheat** is a modern full-stack **Movie Ticket Booking Platform** designed to provide a seamless movie booking experience across **Web and Mobile** platforms.
+
+Users can browse movies, search for their favorite movies, view detailed movie information, explore available shows, select seats interactively, book tickets, and manage their bookings.
+
+The platform is powered by a **MERN Stack backend** and uses **Clerk Authentication** for secure user authentication. A dedicated **React Native mobile application** provides a cross-platform mobile experience using the same backend APIs.
+
+The project follows a modular and scalable architecture with reusable components, REST APIs, database models, authentication middleware, and separate web and mobile clients.
 
 ---
 
@@ -45,91 +68,105 @@ Built with the **MERN Stack** and secured using **Clerk Authentication**, the pl
 - Session Management
 - User Profile
 - Logout
+- Authentication state handling
 
 ---
 
-## 🎬 Movies
+## 🎬 Movie Discovery
 
-- Browse Latest Movies
-- View Movie Details
-- Search Movies
-- Browse by Categories
-- Movie Posters
-- Movie Information
+- Browse latest movies
+- Search movies
+- View movie details
+- Browse movie categories
+- Movie posters
+- Movie descriptions
+- Movie ratings
+- Movie information
 
 ---
 
-## 🎟 Ticket Booking
+## 🎟️ Ticket Booking
 
-- Select Show Timings
-- Interactive Seat Selection
-- Book Movie Tickets
-- Booking Confirmation
-- Booking History
-- Cancel Bookings
+- Browse available shows
+- Select show timings
+- Interactive seat selection
+- Real-time seat availability
+- Book movie tickets
+- Booking confirmation
+- Booking history
+- Cancel bookings
+
+---
+
+## 💺 Seat Selection
+
+- Interactive cinema seat layout
+- Available seats
+- Selected seats
+- Booked seats
+- Multiple seat selection
+- Automatic booking summary
+- Total ticket price calculation
 
 ---
 
 ## 👤 User Dashboard
 
-- View My Bookings
-- Booking Details
-- Manage Profile
-- Account Settings
+- View upcoming bookings
+- View booking history
+- View booking details
+- Manage profile
+- Account settings
+- Cancel bookings
 
 ---
 
-## 📱 Cross Platform
+## 📱 Cross-Platform Experience
 
-- Responsive Web Application
-- React Native Mobile Application
-- Shared Backend APIs
-- Consistent User Experience
+- Responsive React web application
+- React Native mobile application
+- Shared backend APIs
+- Consistent application flow
+- Cross-platform user experience
 
 ---
 
 # 🛠️ Tech Stack
 
-## Frontend (Web)
+## 🌐 Web Application
 
 - React.js
 - React Router DOM
 - Axios
 - Tailwind CSS
 
----
-
-## Mobile
+## 📱 Mobile Application
 
 - React Native
 - Expo / React Native CLI
-- Axios
 - React Navigation
+- Axios
 
----
-
-## Backend
+## ⚙️ Backend
 
 - Node.js
 - Express.js
 - REST APIs
+- Middleware Architecture
 
----
-
-## Database
+## 🗄️ Database
 
 - MongoDB
 - Mongoose
+- MongoDB Atlas
 
----
+## 🔐 Authentication
 
-## Authentication
+- Clerk Authentication
+- Protected Routes
+- Session Management
 
-- Clerk
-
----
-
-## Development Tools
+## 🧰 Development Tools
 
 - VS Code
 - Git
@@ -146,30 +183,30 @@ Built with the **MERN Stack** and secured using **Clerk Authentication**, the pl
 ```text
 BookMySheat/
 │
-├── client/                  # React Web Application
+├── client/                         # React Web Application
 │   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   ├── App.jsx
-│   │   └── main.jsx
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── pages/
+│       ├── hooks/
+│       ├── context/
+│       ├── services/
+│       ├── utils/
+│       ├── App.jsx
+│       └── main.jsx
 │
-├── mobile/                  # React Native Application
+├── mobile/                         # React Native Application
 │   ├── assets/
-│   ├── src/
-│   │   ├── screens/
-│   │   ├── components/
-│   │   ├── navigation/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   └── utils/
+│   └── src/
+│       ├── screens/
+│       ├── components/
+│       ├── navigation/
+│       ├── services/
+│       ├── hooks/
+│       └── utils/
 │
-├── server/                  # Express Backend
+├── server/                         # Express Backend
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
@@ -178,8 +215,9 @@ BookMySheat/
 │   ├── package.json
 │   └── server.js
 │
-├── README.md
-└── .gitignore
+├── screenshots/
+├── .gitignore
+└── README.md
 ```
 
 ---
@@ -188,15 +226,18 @@ BookMySheat/
 
 ## Prerequisites
 
-- Node.js
+Make sure you have the following installed:
+
+- Node.js v18+
 - npm
-- MongoDB Atlas
-- Clerk Account
 - Git
+- MongoDB Atlas account
+- Clerk account
+- Expo CLI / Expo Go for mobile development
 
 ---
 
-## Clone Repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/abhishekkjaiml/MERN.git
@@ -204,10 +245,10 @@ git clone https://github.com/abhishekkjaiml/MERN.git
 
 ---
 
-## Navigate to Project
+## 2. Navigate to the Project
 
 ```bash
-cd book-my-sheat
+cd MERN
 ```
 
 ---
@@ -221,16 +262,12 @@ cd server
 npm install
 ```
 
----
-
 ## Web Application
 
 ```bash
 cd ../client
 npm install
 ```
-
----
 
 ## Mobile Application
 
@@ -243,33 +280,38 @@ npm install
 
 # 🔐 Environment Variables
 
-## Backend (.env)
+## Backend
+
+Create `.env` inside the `server` directory:
 
 ```env
 PORT=5000
-
 MONGODB_URI=your_mongodb_connection_string
 ```
 
 ---
 
-## React Web (.env)
+## React Web
+
+Create `.env` inside the `client` directory:
 
 ```env
 VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-
 VITE_API_URL=http://localhost:5000
 ```
 
 ---
 
-## React Native (.env)
+## React Native
+
+Create `.env` inside the `mobile` directory:
 
 ```env
 EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-
 EXPO_PUBLIC_API_URL=http://your-ip-address:5000
 ```
+
+> ⚠️ Never commit `.env` files or private credentials to GitHub.
 
 ---
 
@@ -282,27 +324,47 @@ cd server
 npm run dev
 ```
 
+Backend will run on:
+
+```text
+http://localhost:5000
+```
+
 ---
 
 ## Web Application
+
+Open another terminal:
 
 ```bash
 cd client
 npm run dev
 ```
 
+The web application will run on:
+
+```text
+http://localhost:5173
+```
+
 ---
 
 ## Mobile Application
+
+Open another terminal:
 
 ```bash
 cd mobile
 npx expo start
 ```
 
+Then scan the QR code using **Expo Go** or run the application on an Android/iOS emulator.
+
 ---
 
 # 📸 Screenshots
+
+Add application screenshots inside the `screenshots` folder.
 
 ```text
 screenshots/
@@ -319,88 +381,131 @@ screenshots/
 └── Profile.png
 ```
 
+### Home
+
+![Home](screenshots/Home.png)
+
+### Movies
+
+![Movies](screenshots/Movies.png)
+
+### Movie Details
+
+![Movie Details](screenshots/Movie-Details.png)
+
+### Seat Selection
+
+![Seat Selection](screenshots/Seat-Selection.png)
+
+### My Bookings
+
+![My Bookings](screenshots/My-Bookings.png)
+
 ---
 
 # 📚 Concepts Used
 
 - MERN Stack
 - React Components
+- Functional Components
 - React Hooks
+- `useState`
+- `useEffect`
+- Props
+- Context API
 - React Router
 - React Navigation
-- REST APIs
+- REST API
+- Axios
 - Clerk Authentication
-- MongoDB & Mongoose
-- Express Middleware
 - Protected Routes
+- Express Middleware
+- MongoDB
+- Mongoose
 - CRUD Operations
-- Responsive Design
-- Mobile App Development
+- Seat Management
+- Booking Management
+- Client-Server Communication
+- Responsive Web Design
+- React Native
 - Cross-Platform Development
 
 ---
 
 # 🎯 Learning Outcomes
 
-Through this project, I gained hands-on experience with:
+Through this project, I gained practical experience in:
 
-- Full Stack MERN Development
-- React Native Development
-- Cross-Platform Application Development
-- Clerk Authentication
-- REST API Development
-- MongoDB Integration
-- Backend Architecture
-- React State Management
-- Mobile Navigation
-- Client-Server Communication
-- Building Scalable Applications
+- Building full-stack MERN applications
+- Developing RESTful backend APIs
+- Designing scalable backend architecture
+- Working with MongoDB and Mongoose
+- Implementing Clerk Authentication
+- Creating protected routes
+- Managing application state
+- Building interactive seat selection
+- Implementing movie booking workflows
+- Connecting frontend applications with backend APIs
+- Developing React Native mobile applications
+- Building cross-platform applications
+- Organizing large-scale project structures
+- Creating responsive and user-friendly interfaces
 
 ---
 
 # 🚀 Future Improvements
 
-- 💳 Stripe Payment Integration
-- 💰 Razorpay Integration
-- 🎫 QR Code Ticket Generation
-- 🍿 Food & Beverage Ordering
-- ⭐ Movie Ratings & Reviews
-- ❤️ Favorite Movies
-- 📧 Email Confirmation
-- 🔔 Push Notifications
-- 🎭 Admin Dashboard
-- 📊 Booking Analytics
-- 🎥 Trailer Integration
-- 🗺 Theatre Location Maps
-- 🎁 Discount Coupons
-- 🌙 Dark Mode
+- [ ] Stripe Payment Integration
+- [ ] Razorpay Payment Integration
+- [ ] QR Code Ticket Generation
+- [ ] Food & Beverage Ordering
+- [ ] Movie Ratings & Reviews
+- [ ] Favorite Movies
+- [ ] Email Booking Confirmation
+- [ ] Push Notifications
+- [ ] Admin Dashboard
+- [ ] Booking Analytics
+- [ ] Movie Trailer Integration
+- [ ] Theatre Location Maps
+- [ ] Discount Coupons
+- [ ] Dark Mode
+- [ ] Real-time Seat Availability
+- [ ] Advanced Movie Search
+- [ ] Personalized Movie Recommendations
 
 ---
 
-# 🚀 About Me
+# 👨‍💻 About Me
 
-Hi, I'm **Abhishek Kumar**, a passionate Computer Science & Engineering student and aspiring Full Stack Developer with a strong interest in building modern, scalable, and user-friendly web and mobile applications. I enjoy transforming ideas into real-world projects while continuously learning new technologies and best development practices.
+### Abhishek Kumar Jaiswar
 
-### 💼 Areas of Interest
+Frontend Developer passionate about building modern, responsive, and user-friendly web and mobile applications.
 
-- 🌐 Frontend Development
-- ⚛️ React.js Development
-- 📱 React Native Development
-- 🚀 MERN Stack Development
-- 🎨 UI/UX Design
-- ☁️ Cloud Technologies
+🎓 **B.Tech Computer Science & Engineering**
 
-### 🌐 Connect with Me
+💻 **React.js | MERN Stack | React Native Developer**
 
-- **GitHub:** https://github.com/abhishekkjaiml
-- **LinkedIn:** https://www.linkedin.com/in/abhishek-kumar-jaiswar-35632b2b7/
+### Connect With Me
+
+<p>
+  <a href="https://github.com/abhishekkjaiml">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="https://www.linkedin.com/in/abhishek-kumar-jaiswar-35632b2b7/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
 
 ---
 
 # ⭐ Show Your Support
 
-If you found this project helpful, consider giving it a ⭐ Star on GitHub.
+If you found this project useful or interesting, consider giving it a **⭐ Star** on GitHub.
+
+Your support is greatly appreciated!
+
+---
 
 <p align="center">
-Made with ❤️ using MongoDB, Express.js, React.js, React Native & Node.js
+  Made with ❤️ using MongoDB, Express.js, React.js, React Native & Node.js
 </p>
